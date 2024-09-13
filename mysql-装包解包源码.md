@@ -1,4 +1,5 @@
 MySQL 解包协议
+```
 /*eventType*/1+/*hostName*/(4+hostNameAsBytes.length)++/*db*/(4+dbAsBytes.length)+/*connectionId*/8
 +/*statementId*/4+/*resultSetId*/4+/*eventCreationTime*/8+/*eventDuration*/8
 +/*durationUnits*/(4+durationUnitsAsBytes.length)+/*eventCreationPointDesc*/(4+eventCreationAsBytes.length)
@@ -41,9 +42,9 @@ returnnewProfilerEventImpl(eventType,StringUtils.toString(host,"ISO8859_1"),Stri
 resultSetId,eventCreationTime,eventDuration,StringUtils.toString(eventDurationUnits,"ISO8859_1"),
 StringUtils.toString(eventCreationAsBytes,"ISO8859_1"),StringUtils.toString(message,"ISO8859_1"));
 }
-
+```
 MySQL 装包协议，协议是编解码是编解码规范 ，双方都按这个规则解析收到的字节码消息
-
+```
 publicbyte[]pack(){
 
 //TODOcharset(Bug#41172?)
@@ -74,3 +75,4 @@ pos=writeBytes(messageAsBytes,buf,pos);
 
 returnbuf;
 }
+```
