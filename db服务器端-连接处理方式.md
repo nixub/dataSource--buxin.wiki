@@ -1,3 +1,4 @@
+```
 TcpServerThread（这是一个任务，还是得靠TcpServer的listen 方法来监听启动线程来执行任务） 的run方法里 session=Engine.createSession(ci); 引擎（单例）的openSession（） 打开一个数据库连接，
 并新建一个databse对象,数据库对象初始化时， 会创建一个服务端并开启，单例(session=openSession(ci,ifExists,forbidCreation,cipher);  database=newDatabase(ci,cipher);)
 ， 当用户鉴权后 ，就会创建一个  SessionLocal对象
@@ -31,3 +32,4 @@ Serverserver=newServer();
 TcpServerservice=newTcpServer();
 TcpServer
 TcpServerThreadc=newTcpServerThread(s,this,id);
+```
